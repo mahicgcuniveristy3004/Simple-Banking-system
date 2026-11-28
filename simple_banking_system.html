@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northstar Bank | Demo Banking System</title>
+<style>
+:root{--navy:#102b52;--blue:#2563eb;--blue2:#eaf1ff;--ink:#17243a;--muted:#718096;--line:#e7edf5;--bg:#f5f7fb;--green:#138a5b;--red:#d94b54;--shadow:0 10px 30px rgba(21,42,76,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#eef4ff,#f8fbff)}.login-card{width:min(430px,100%);background:white;padding:34px;border-radius:22px;box-shadow:var(--shadow)}.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--navy);font-size:20px}.brand-mark{width:42px;height:42px;border-radius:13px;background:var(--navy);color:white;display:grid;place-items:center;font-size:22px}.login-card h1{font-size:26px;margin:28px 0 4px}.sub{color:var(--muted);margin:0 0 24px}.demo-hint{background:#f3f7ff;padding:12px;border-radius:12px;color:#536783;font-size:13px;margin-top:18px}
+.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:250px;background:#fff;border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;z-index:3}.sidebar .brand{padding:0 10px 30px}.nav-label{font-size:11px;color:#9aa7b8;font-weight:700;letter-spacing:1px;padding:10px 12px}.nav-btn{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border-radius:11px;background:transparent;color:#617087;text-align:left;margin:3px 0;font-weight:600}.nav-btn:hover,.nav-btn.active{background:var(--blue2);color:var(--blue)}.nav-btn span:first-child{width:22px;text-align:center;font-size:17px}.sidebar-bottom{margin-top:auto}.demo-note{font-size:11px;color:#8491a3;padding:12px}
+.main{margin-left:250px;padding:28px 34px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:28px}.topbar h1{font-size:25px;margin:0;color:var(--navy)}.topbar p{margin:3px 0 0;color:var(--muted)}.profile{display:flex;align-items:center;gap:11px}.avatar{width:40px;height:40px;border-radius:50%;background:#dce8ff;color:var(--navy);display:grid;place-items:center;font-weight:800}.profile small{display:block;color:var(--muted)}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:var(--shadow)}.balance-card{background:linear-gradient(120deg,#102b52,#1d477d);color:white;border:0;min-height:190px;position:relative;overflow:hidden}.balance-card:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff20;border-radius:50%;right:-50px;top:-100px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06}.balance-card .muted{color:#c6d4e8}.balance-amount{font-size:36px;font-weight:800;letter-spacing:-1px;margin:12px 0}.account-line{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:#d4e0f0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 24px}.stat{display:flex;align-items:center;gap:14px}.stat-icon{width:44px;height:44px;border-radius:13px;background:#edf4ff;color:var(--blue);display:grid;place-items:center;font-size:20px}.stat small{color:var(--muted);display:block}.stat strong{font-size:20px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.section-head h2{font-size:18px;margin:0}.link-btn{background:transparent;color:var(--blue);font-weight:700}.grid-2{display:grid;grid-template-columns:1.3fr .7fr;gap:18px}.transaction-list{width:100%;border-collapse:collapse}.transaction-list th{text-align:left;color:#8794a7;font-size:12px;font-weight:700;padding:10px 8px;border-bottom:1px solid var(--line)}.transaction-list td{padding:13px 8px;border-bottom:1px solid #f0f3f8;font-size:13px}.transaction-list tr:last-child td{border-bottom:0}.tx-title{font-weight:700}.tx-sub{color:var(--muted);font-size:11px}.amount-positive{color:var(--green);font-weight:800}.amount-negative{color:var(--red);font-weight:800}.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:#eaf8f1;color:var(--green);font-size:11px;font-weight:700}.empty{padding:28px;text-align:center;color:var(--muted)}
+.page{display:none;animation:fade .2s ease}.page.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}.form-card{max-width:780px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:700;color:#45556c}.field input,.field select{width:100%;padding:12px 13px;border:1px solid #dce4ef;border-radius:10px;outline:none;background:#fff;color:var(--ink)}.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}.primary{background:var(--blue);color:white;padding:12px 18px;border-radius:10px;font-weight:700}.primary:hover{background:#174fc4}.secondary{background:#eef3fb;color:var(--navy);padding:11px 16px;border-radius:10px;font-weight:700}.danger{background:#fff0f0;color:var(--red);padding:10px 14px;border-radius:10px;font-weight:700}.form-actions{display:flex;gap:10px;margin-top:20px}.notice{padding:12px 14px;border-radius:10px;margin:12px 0;font-size:13px;display:none}.notice.error{display:block;background:#fff0f0;color:#b52f3a}.notice.success{display:block;background:#eaf8f1;color:#08734a}.search-row{display:flex;gap:10px;margin-bottom:16px}.search-row input{flex:1;min-width:0;padding:12px;border:1px solid #dce4ef;border-radius:10px}.customer-result{margin-top:16px}.customer-details{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.detail{padding:13px;background:#f7f9fc;border-radius:10px}.detail small{display:block;color:var(--muted)}.detail strong{overflow-wrap:anywhere}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.toolbar input,.toolbar select{padding:10px 12px;border:1px solid #dce4ef;border-radius:10px;background:white}.toast{position:fixed;right:22px;bottom:22px;background:#102b52;color:white;padding:14px 18px;border-radius:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);transition:.25s;z-index:10;pointer-events:none}.toast.show{opacity:1;transform:none}.mobile-menu{display:none}
+@media(max-width:1000px){.sidebar{width:215px}.main{margin-left:215px;padding:24px}.grid-2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.sidebar{width:100%;height:auto;inset:0 0 auto 0;padding:12px;position:sticky;border-right:0;border-bottom:1px solid var(--line)}.sidebar .brand{padding:0 5px 10px}.sidebar nav{display:flex;overflow:auto;gap:4px}.nav-label,.demo-note{display:none}.nav-btn{white-space:nowrap;width:auto;margin:0;padding:9px 11px;font-size:12px}.sidebar-bottom{display:none}.main{margin:0;padding:18px 14px}.topbar{align-items:flex-start}.topbar h1{font-size:21px}.profile .profile-text{display:none}.stats{grid-template-columns:1fr;gap:10px}.stat{padding:15px}.balance-amount{font-size:30px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.card{padding:17px}.transaction-list th:nth-child(3),.transaction-list td:nth-child(3){display:none}.customer-details{grid-template-columns:1fr 1fr}.search-row{flex-direction:column}.section-head{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div id="loginScreen" class="login-wrap">
+ <div class="login-card">
+  <div class="brand"><div class="brand-mark">✦</div> Northstar Bank</div>
+  <h1>Welcome back</h1><p class="sub">Sign in to your demo banking dashboard.</p>
+  <form id="loginForm">
+   <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" value="demo@northstar.test" required></div>
+   <div class="field" style="margin-top:15px"><label for="loginPassword">Password</label><input id="loginPassword" type="password" value="demo123" required></div>
+   <div id="loginError" class="notice error"></div>
+   <button class="primary" style="width:100%;margin-top:20px" type="submit">Sign in securely →</button>
+  </form>
+  <div class="demo-hint"><strong>Demo access</strong><br>Email: demo@northstar.test<br>Password: demo123<br><br>This is a college project simulation. No real money or bank services are involved.</div>
+ </div>
+</div>
+<div id="app" class="app hidden">
+ <aside class="sidebar">
+  <div class="brand"><div class="brand-mark">✦</div> Northstar Bank</div>
+  <div class="nav-label">MAIN MENU</div>
+  <nav>
+   <button class="nav-btn active" data-page="dashboard"><span>▦</span>Dashboard</button>
+   <button class="nav-btn" data-page="create"><span>＋</span>Create account</button>
+   <button class="nav-btn" data-page="deposit"><span>↙</span>Deposit</button>
+   <button class="nav-btn" data-page="withdraw"><span>↗</span>Withdraw</button>
+   <button class="nav-btn" data-page="transfer"><span>⇄</span>Transfer</button>
+   <button class="nav-btn" data-page="balance"><span>◎</span>Check balance</button>
+   <button class="nav-btn" data-page="customers"><span>♙</span>Customers</button>
+   <button class="nav-btn" data-page="history"><span>▤</span>Transactions</button>
+  </nav>
+  <div class="sidebar-bottom"><button class="nav-btn" id="logoutBtn"><span>↪</span>Log out</button><div class="demo-note">DEMO ENVIRONMENT · v1.0</div></div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><div><h1 id="pageTitle">Dashboard</h1><p id="pageSubtitle">Your finances, clearly in view.</p></div><div class="profile"><div class="avatar" id="avatar">D</div><div class="profile-text"><strong id="profileName">Demo Customer</strong><small>Personal account</small></div></div></header>
+  <section class="page active" id="page-dashboard">
+   <div class="card balance-card"><div class="muted">TOTAL ACCOUNT BALANCE</div><div class="balance-amount" id="mainBalance">₹0.00</div><div class="account-line"><span id="dashAccount">Account ••••</span><span>● Active account</span></div></div>
+   <div class="stats">
+    <div class="card stat"><div class="stat-icon">↙</div><div><small>Total deposits</small><strong id="totalDeposits">₹0.00</strong></div></div>
+    <div class="card stat"><div class="stat-icon">↗</div><div><small>Total withdrawals</small><strong id="totalWithdrawals">₹0.00</strong></div></div>
+    <div class="card stat"><div class="stat-icon">▤</div><div><small>Transactions</small><strong id="totalTransactions">0</strong></div></div>
+   </div>
+   <div class="grid-2">
+    <div class="card"><div class="section-head"><h2>Recent transactions</h2><button class="link-btn" data-goto="history">View all →</button></div><div id="recentTable"></div></div>
+    <div class="card"><div class="section-head"><h2>Quick actions</h2></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="secondary" data-goto="deposit">↙ Deposit</button><button class="secondary" data-goto="withdraw">↗ Withdraw</button><button class="secondary" data-goto="transfer">⇄ Transfer</button><button class="secondary" data-goto="balance">◎ Balance</button></div><p class="sub" style="font-size:12px;margin:18px 0 0">Manage your demo account in a few clicks.</p></div>
+   </div>
+  </section>
+  <section class="page" id="page-create"><div class="card form-card"><div class="section-head"><h2>Create a customer account</h2></div><p class="sub">Add a new customer to the demo banking system.</p><form id="createForm"><div class="form-grid">
+   <div class="field"><label>Customer name</label><input name="name" required maxlength="70" placeholder="e.g. Aanya Sharma"></div>
+   <div class="field"><label>Account number</label><input name="account" required minlength="6" maxlength="18" pattern="[0-9]+" placeholder="At least 6 digits"></div>
+   <div class="field"><label>Email address</label><input name="email" type="email" required></div>
+   <div class="field"><label>Mobile number</label><input name="mobile" type="tel" required pattern="[0-9+() -]{10,16}" placeholder="10-digit mobile number"></div>
+   <div class="field full"><label>Initial deposit (₹)</label><input name="amount" type="number" min="0" step="0.01" value="0" required></div>
+  </div><div id="createNotice" class="notice"></div><div class="form-actions"><button class="primary">Create account</button><button type="reset" class="secondary">Clear</button></div></form></div></section>
+  <section class="page" id="page-deposit"><div class="card form-card"><h2>Deposit money</h2><p class="sub">Add funds to an existing customer account.</p><form id="depositForm"><div class="form-grid"><div class="field"><label>Account number</label><input name="account" required></div><div class="field"><label>Deposit amount (₹)</label><input name="amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></div></div><div id="depositNotice" class="notice"></div><div class="form-actions"><button class="primary">Continue to deposit</button></div></form></div></section>
+  <section class="page" id="page-withdraw"><div class="card form-card"><h2>Withdraw money</h2><p class="sub">Withdrawals cannot exceed the available balance.</p><form id="withdrawForm"><div class="form-grid"><div class="field"><label>Account number</label><input name="account" required></div><div class="field"><label>Withdrawal amount (₹)</label><input name="amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></div></div><div id="withdrawNotice" class="notice"></div><div class="form-actions"><button class="primary">Continue to withdrawal</button></div></form></div></section>
+  <section class="page" id="page-transfer"><div class="card form-card"><h2>Transfer money</h2><p class="sub">Move funds between two Northstar demo accounts.</p><form id="transferForm"><div class="form-grid"><div class="field"><label>Sender account number</label><input name="sender" required></div><div class="field"><label>Receiver account number</label><input name="receiver" required></div><div class="field full"><label>Transfer amount (₹)</label><input name="amount" type="number" min="0.01" step="0.01" required></div></div><div id="transferNotice" class="notice"></div><div class="form-actions"><button class="primary">Continue to transfer</button></div></form></div></section>
+  <section class="page" id="page-balance"><div class="card form-card"><h2>Check account balance</h2><p class="sub">Search an account to view its customer details and balance.</p><form id="balanceForm"><div class="search-row"><input name="account" placeholder="Enter account number" required><button class="primary">Search account</button></div></form><div id="balanceResult" class="customer-result"></div></div></section>
+  <section class="page" id="page-customers"><div class="card"><div class="section-head"><div><h2>Customer accounts</h2><p class="sub" style="margin:3px 0 0">Search all accounts in this demo system.</p></div><button class="primary" data-goto="create">＋ New account</button></div><div class="toolbar" style="margin-bottom:16px"><input id="customerSearch" placeholder="Search name, email or account number..." style="flex:1;min-width:180px"></div><div id="customerTable"></div></div></section>
+  <section class="page" id="page-history"><div class="card"><div class="section-head"><div><h2>Transaction history</h2><p class="sub" style="margin:3px 0 0">A record of deposits, withdrawals and transfers.</p></div></div><div class="toolbar" style="margin-bottom:16px"><input id="historySearch" placeholder="Search account or customer..." style="flex:1;min-width:160px"><select id="historyType"><option value="all">All types</option><option value="Deposit">Deposits</option><option value="Withdrawal">Withdrawals</option><option value="Transfer sent">Transfers sent</option><option value="Transfer received">Transfers received</option><option value="Account opened">Account opened</option></select></div><div id="historyTable"></div></div></section>
+ </main>
+</div>
+<div id="toast" class="toast"></div>
+<script>
+const KEY='northstar_demo_bank_v1';
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const now=()=>new Date().toISOString();
+const seed=()=>({accounts:[
+ {name:'Demo Customer',account:'10010001',email:'demo@northstar.test',mobile:'9876543210',balance:24500,created:now()},
+ {name:'Aarav Mehta',account:'10010002',email:'aarav@example.test',mobile:'9876501234',balance:12800,created:now()},
+ {name:'Meera Kapoor',account:'10010003',email:'meera@example.test',mobile:'9876512345',balance:7600,created:now()}
+],transactions:[
+ {id:1,type:'Account opened',account:'10010001',amount:20000,status:'Success',date:now(),note:'Opening balance'},
+ {id:2,type:'Deposit',account:'10010001',amount:5000,status:'Success',date:now(),note:'Cash deposit'},
+ {id:3,type:'Withdrawal',account:'10010001',amount:500,status:'Success',date:now(),note:'ATM withdrawal'},
+ {id:4,type:'Account opened',account:'10010002',amount:12800,status:'Success',date:now(),note:'Opening balance'},
+ {id:5,type:'Account opened',account:'10010003',amount:7600,status:'Success',date:now(),note:'Opening balance'}
+]});
+let db;try{db=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){db=seed()}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+if(!localStorage.getItem(KEY))save();
+let current='10010001';
+const $=s=>document.querySelector(s);
+const account=n=>db.accounts.find(a=>a.account===String(n).trim());
+const tx=(type,acc,amount,note)=>db.transactions.unshift({id:Date.now()+Math.random(),type,account:acc,amount:Number(amount),status:'Success',date:now(),note});
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
+function notice(id,msg,type='error'){const el=$(id);el.textContent=msg;el.className='notice '+type}
+function clearNotice(id){const el=$(id);if(el){el.textContent='';el.className='notice'}}
+function fmtDate(d){return new Date(d).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}
+function txRows(items){if(!items.length)return '<div class="empty">No transactions found yet.</div>';return `<div style="overflow-x:auto"><table class="transaction-list"><thead><tr><th>TRANSACTION</th><th>DATE & TIME</th><th>ACCOUNT</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody>${items.map(t=>{let plus=['Deposit','Transfer received','Account opened'].includes(t.type);return `<tr><td><div class="tx-title">${t.type}</div><div class="tx-sub">${escapeHtml(t.note||'')}</div></td><td>${fmtDate(t.date)}</td><td>${t.account}</td><td class="${plus?'amount-positive':'amount-negative'}">${plus?'+':'−'}${money(t.amount)}</td><td><span class="pill">${t.status}</span></td></tr>`}).join('')}</tbody></table></div>`}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function refresh(){
+ let a=account(current)||db.accounts[0];if(!a)return;
+ current=a.account;$('#profileName').textContent=a.name;$('#avatar').textContent=a.name.trim()[0].toUpperCase();$('#mainBalance').textContent=money(a.balance);$('#dashAccount').textContent='Account '+a.account;
+ let own=db.transactions.filter(t=>t.account===a.account);
+ let deposits=own.filter(t=>['Deposit','Transfer received'].includes(t.type)).reduce((s,t)=>s+t.amount,0);
+ let withdrawals=own.filter(t=>['Withdrawal','Transfer sent'].includes(t.type)).reduce((s,t)=>s+t.amount,0);
+ $('#totalDeposits').textContent=money(deposits);$('#totalWithdrawals').textContent=money(withdrawals);$('#totalTransactions').textContent=own.length;
+ $('#recentTable').innerHTML=txRows(own.slice(0,5));renderCustomers();renderHistory();
+}
+function renderCustomers(){
+ const q=($('#customerSearch')?.value||'').toLowerCase();
+ const list=db.accounts.filter(a=>[a.name,a.account,a.email,a.mobile].some(v=>String(v).toLowerCase().includes(q)));
+ $('#customerTable').innerHTML=list.length?`<div style="overflow-x:auto"><table class="transaction-list"><thead><tr><th>CUSTOMER</th><th>ACCOUNT NUMBER</th><th>EMAIL</th><th>BALANCE</th><th></th></tr></thead><tbody>${list.map(a=>`<tr><td><strong>${escapeHtml(a.name)}</strong><div class="tx-sub">${escapeHtml(a.mobile)}</div></td><td>${a.account}</td><td>${escapeHtml(a.email)}</td><td><strong>${money(a.balance)}</strong></td><td><button class="link-btn" data-view-account="${a.account}">View</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No matching accounts.</div>';
+}
+function renderHistory(){
+ const q=($('#historySearch')?.value||'').toLowerCase(),type=$('#historyType')?.value||'all';
+ const list=db.transactions.filter(t=>{const a=account(t.account);return(type==='all'||t.type===type)&&[t.account,a?.name||'',t.type].some(v=>String(v).toLowerCase().includes(q))});
+ $('#historyTable').innerHTML=txRows(list);
+}
+function showPage(name){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));
+ document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+ const titles={dashboard:['Dashboard','Your finances, clearly in view.'],create:['Create account','Set up a new customer account.'],deposit:['Deposit money','Add funds to an account.'],withdraw:['Withdraw money','Make a withdrawal from an account.'],transfer:['Transfer money','Move funds between accounts.'],balance:['Check balance','Look up customer account details.'],customers:['Customer accounts','Manage demo customer accounts.'],history:['Transaction history','Review account activity.']};
+ $('#pageTitle').textContent=titles[name][0];$('#pageSubtitle').textContent=titles[name][1];if(name==='customers')renderCustomers();if(name==='history')renderHistory();
+}
+document.addEventListener('click',e=>{const n=e.target.closest('[data-page]');if(n)showPage(n.dataset.page);const g=e.target.closest('[data-goto]');if(g)showPage(g.dataset.goto);const v=e.target.closest('[data-view-account]');if(v){showPage('balance');$('#balanceForm [name=account]').value=v.dataset.viewAccount;showBalance(v.dataset.viewAccount)}});
+$('#loginForm').addEventListener('submit',e=>{e.preventDefault();const email=$('#loginEmail').value.trim().toLowerCase(),pw=$('#loginPassword').value;if(email==='demo@northstar.test'&&pw==='demo123'){current='10010001';$('#loginScreen').classList.add('hidden');$('#app').classList.remove('hidden');refresh()}else{$('#loginError').textContent='Incorrect demo email or password.';$('#loginError').className='notice error'}});
+$('#logoutBtn').addEventListener('click',()=>{$('#app').classList.add('hidden');$('#loginScreen').classList.remove('hidden');$('#loginPassword').value='';toast('You have been logged out.')});
+$('#createForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),name=f.get('name').trim(),acc=f.get('account').trim(),email=f.get('email').trim(),mobile=f.get('mobile').trim(),amount=Number(f.get('amount'));if(account(acc))return notice('#createNotice','That account number already exists.');if(!Number.isFinite(amount)||amount<0)return notice('#createNotice','Enter a valid initial deposit.');if(db.accounts.some(a=>a.email.toLowerCase()===email.toLowerCase()))return notice('#createNotice','An account with this email already exists.');if(!confirm(`Create account ${acc} for ${name} with an initial deposit of ${money(amount)}?`))return;db.accounts.push({name,account:acc,email,mobile,balance:amount,created:now()});if(amount>0)tx('Account opened',acc,amount,'Initial deposit');save();e.target.reset();notice('#createNotice','Account created successfully.','success');refresh();toast('New customer account created.')});
+function amountCheck(v){return Number.isFinite(v)&&v>0}
+$('#depositForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),a=account(f.get('account')),v=Number(f.get('amount'));clearNotice('#depositNotice');if(!a)return notice('#depositNotice','Account not found. Check the account number.');if(!amountCheck(v))return notice('#depositNotice','Enter an amount greater than zero.');if(!confirm(`Deposit ${money(v)} into ${a.name}'s account ${a.account}?`))return;a.balance=Math.round((a.balance+v)*100)/100;tx('Deposit',a.account,v,'Money deposited');save();e.target.reset();notice('#depositNotice',`Deposit successful. New balance: ${money(a.balance)}`,'success');refresh();toast('Deposit completed successfully.')});
+$('#withdrawForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),a=account(f.get('account')),v=Number(f.get('amount'));clearNotice('#withdrawNotice');if(!a)return notice('#withdrawNotice','Account not found. Check the account number.');if(!amountCheck(v))return notice('#withdrawNotice','Enter an amount greater than zero.');if(v>a.balance)return notice('#withdrawNotice',`Insufficient balance. Available: ${money(a.balance)}`);if(!confirm(`Withdraw ${money(v)} from ${a.name}'s account ${a.account}?`))return;a.balance=Math.round((a.balance-v)*100)/100;tx('Withdrawal',a.account,v,'Money withdrawn');save();e.target.reset();notice('#withdrawNotice',`Withdrawal successful. New balance: ${money(a.balance)}`,'success');refresh();toast('Withdrawal completed successfully.')});
+$('#transferForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),s=account(f.get('sender')),r=account(f.get('receiver')),v=Number(f.get('amount'));clearNotice('#transferNotice');if(!s||!r)return notice('#transferNotice','Sender or receiver account was not found.');if(s.account===r.account)return notice('#transferNotice','Sender and receiver must be different accounts.');if(!amountCheck(v))return notice('#transferNotice','Enter an amount greater than zero.');if(v>s.balance)return notice('#transferNotice',`Insufficient sender balance. Available: ${money(s.balance)}`);if(!confirm(`Transfer ${money(v)} from ${s.name} (${s.account}) to ${r.name} (${r.account})?`))return;s.balance=Math.round((s.balance-v)*100)/100;r.balance=Math.round((r.balance+v)*100)/100;tx('Transfer sent',s.account,v,`To ${r.name} · ${r.account}`);tx('Transfer received',r.account,v,`From ${s.name} · ${s.account}`);save();e.target.reset();notice('#transferNotice','Transfer completed successfully.','success');refresh();toast('Money transferred successfully.')});
+function showBalance(n){const a=account(n);$('#balanceResult').innerHTML=a?`<div class="card" style="box-shadow:none;background:#f8faff"><div class="section-head"><h2>${escapeHtml(a.name)}</h2><span class="pill">Active</span></div><div class="customer-details"><div class="detail"><small>Account number</small><strong>${a.account}</strong></div><div class="detail"><small>Available balance</small><strong style="color:var(--green);font-size:20px">${money(a.balance)}</strong></div><div class="detail"><small>Email address</small><strong>${escapeHtml(a.email)}</strong></div><div class="detail"><small>Mobile number</small><strong>${escapeHtml(a.mobile)}</strong></div></div></div>`:'<div class="notice error">No account found with that number.</div>'}
+$('#balanceForm').addEventListener('submit',e=>{e.preventDefault();showBalance(new FormData(e.target).get('account'))});
+$('#customerSearch').addEventListener('input',renderCustomers);$('#historySearch').addEventListener('input',renderHistory);$('#historyType').addEventListener('change',renderHistory);
+</script>
+</body></html>
